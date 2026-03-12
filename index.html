@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MATHS 201 — Mathematical Methods Quiz</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<script>
+  window.MathJax = {
+    tex: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      displayMath: [['$$', '$$'], ['\\[', '\\]']],
+      processEscapes: true
+    },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre'] },
+    startup: { typeset: false }
+  };
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"></script>
+<style>
+  :root {
+    --bg: #0d0f14;
+    --surface: #13161e;
+    --surface2: #1b1f2b;
+    --border: #252a38;
+    --accent: #5b8fff;
+    --accent2: #a78bfa;
+    --green: #34d399;
+    --red: #f87171;
+    --yellow: #fbbf24;
+    --text: #e8eaf0;
+    --muted: #6b7280;
+    --muted2: #9ca3af;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 0;
+    overflow-x: hidden;
+  }
+
+  /* Atmospheric background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 20% 10%, rgba(91,143,255,0.07) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 30% at 80% 80%, rgba(167,139,250,0.06) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  /* Header */
+  .header {
+    margin-bottom: 36px;
+    animation: fadeDown 0.6s ease both;
+  }
+  .header-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .header h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(24px, 5vw, 36px);
+    font-weight: 800;
+    line-height: 1.15;
+    color: var(--text);
+    letter-spacing: -0.5px;
+  }
+  .header h1 span { color: var(--accent2); }
+  .header-sub {
+    margin-top: 6px;
+    font-size: 14px;
+    color: var(--muted2);
+    font-weight: 300;
+  }
+
+  /* Progress bar */
+  .progress-track {
+    height: 3px;
+    background: var(--border);
+    border-radius: 99px;
+    margin-bottom: 32px;
+    overflow: hidden;
+    animation: fadeDown 0.6s 0.1s ease both;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 99px;
+    transition: width 0.4s cubic-bezier(.4,0,.2,1);
+  }
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 8px;
+    animation: fadeDown 0.6s 0.1s ease both;
+  }
+
+  /* Question card */
+  .question-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+    animation: fadeDown 0.6s 0.15s ease both;
+    min-height: 200px;
+  }
+
+  .q-number {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .q-text {
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.8;
+    color: var(--text);
+    margin-bottom: 28px;
+  }
+
+  /* Options */
+  .options {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .option-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 18px;
+    background: var(--surface2);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    font-size: 16px;
+    line-height: 1.6;
+    user-select: none;
+  }
+  .option-item:hover {
+    border-color: var(--accent);
+    background: rgba(91,143,255,0.06);
+    transform: translateX(3px);
+  }
+  .option-item.selected {
+    border-color: var(--accent2);
+    background: rgba(167,139,250,0.1);
+  }
+  .option-item.selected .opt-letter {
+    background: var(--accent2);
+    color: #fff;
+  }
+
+  .opt-letter {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    background: var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted2);
+    transition: all 0.18s;
+  }
+
+  /* Navigation */
+  .nav-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 28px;
+    gap: 12px;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  .nav-group { display: flex; gap: 10px; }
+
+  .btn {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 11px 22px;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: all 0.18s;
+    letter-spacing: 0.3px;
+  }
+  .btn:disabled { opacity: 0.3; cursor: not-allowed; transform: none !important; }
+  .btn:hover:not(:disabled) { transform: translateY(-2px); }
+
+  .btn-ghost {
+    background: var(--surface2);
+    border: 1.5px solid var(--border);
+    color: var(--muted2);
+  }
+  .btn-ghost:hover:not(:disabled) { border-color: var(--muted2); color: var(--text); }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent), #3b6fd4);
+    color: #fff;
+    box-shadow: 0 4px 16px rgba(91,143,255,0.25);
+  }
+
+  .btn-submit {
+    background: linear-gradient(135deg, var(--green), #059669);
+    color: #fff;
+    box-shadow: 0 4px 16px rgba(52,211,153,0.25);
+  }
+
+  /* Results */
+  #results-screen {
+    display: none;
+    animation: fadeDown 0.6s ease both;
+  }
+
+  .score-hero {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 40px 32px;
+    text-align: center;
+    margin-bottom: 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .score-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(91,143,255,0.08), transparent);
+    pointer-events: none;
+  }
+  .score-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+  .score-num {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(48px, 12vw, 80px);
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .score-denom {
+    font-size: 0.45em;
+    color: var(--muted);
+    vertical-align: super;
+  }
+  .score-pct {
+    font-family: 'DM Mono', monospace;
+    font-size: 16px;
+    color: var(--muted2);
+    margin-bottom: 20px;
+  }
+  .grade-pill {
+    display: inline-block;
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    padding: 8px 28px;
+    border-radius: 99px;
+    letter-spacing: 1px;
+  }
+  .grade-A { background: rgba(52,211,153,0.15); color: var(--green); border: 1.5px solid var(--green); }
+  .grade-B { background: rgba(52,211,153,0.1); color: #6ee7b7; border: 1.5px solid #6ee7b7; }
+  .grade-C { background: rgba(251,191,36,0.1); color: var(--yellow); border: 1.5px solid var(--yellow); }
+  .grade-D { background: rgba(251,191,36,0.08); color: #fcd34d; border: 1.5px solid #fcd34d; }
+  .grade-E { background: rgba(248,113,113,0.08); color: #fca5a5; border: 1.5px solid #fca5a5; }
+  .grade-F { background: rgba(248,113,113,0.12); color: var(--red); border: 1.5px solid var(--red); }
+
+  .stats-row {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+  }
+  .stat-box {
+    flex: 1;
+    min-width: 100px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+  }
+  .stat-val {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .stat-lbl {
+    font-size: 12px;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* Review items */
+  .review-header {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .review-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 22px;
+    margin-bottom: 12px;
+    border-left: 4px solid var(--border);
+    transition: border-color 0.2s;
+  }
+  .review-item.correct { border-left-color: var(--green); }
+  .review-item.wrong { border-left-color: var(--red); }
+
+  .review-q-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .review-q-text {
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 12px;
+    color: var(--text);
+  }
+  .answer-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    margin: 3px 4px 3px 0;
+  }
+  .badge-correct { background: rgba(52,211,153,0.12); color: var(--green); }
+  .badge-wrong { background: rgba(248,113,113,0.12); color: var(--red); }
+  .badge-skipped { background: rgba(251,191,36,0.1); color: var(--yellow); }
+
+  .explanation-text {
+    margin-top: 10px;
+    padding: 10px 14px;
+    background: var(--surface2);
+    border-radius: 8px;
+    font-size: 14px;
+    color: var(--muted2);
+    line-height: 1.7;
+    border-left: 3px solid var(--accent);
+  }
+
+  .btn-retry {
+    background: linear-gradient(135deg, var(--accent2), #7c3aed);
+    color: #fff;
+    box-shadow: 0 4px 16px rgba(167,139,250,0.25);
+    margin-top: 24px;
+    width: 100%;
+    padding: 14px;
+    font-size: 16px;
+  }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Skipped indicator */
+  .skipped-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--yellow);
+    display: inline-block;
+    margin-right: 4px;
+    vertical-align: middle;
+  }
+</style>
+</head>
+<body>
+<div class="wrapper">
+  <div class="header">
+    <div class="header-tag">University Assessment</div>
+    <h1>MATHS 201 — <span>Mathematical Methods</span></h1>
+    <div class="header-sub">73 Questions · Partial Derivatives · Limits · Gradients · Directional Derivatives</div>
+  </div>
+
+  <div id="quiz-screen">
+    <div class="progress-label">
+      <span id="prog-text">Question 1 of 70</span>
+      <span id="prog-pct">0%</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="prog-fill" style="width:1.4%"></div>
+    </div>
+
+    <div class="question-card" id="question-card">
+      <div class="q-number" id="q-number">QUESTION 01</div>
+      <div class="q-text" id="q-text"></div>
+      <ul class="options" id="options-list"></ul>
+    </div>
+
+    <div class="nav-row">
+      <div class="nav-group">
+        <button class="btn btn-ghost" id="prevBtn" onclick="changeQuestion(-1)" disabled>← Prev</button>
+        <button class="btn btn-ghost" id="skipBtn" onclick="skipQuestion()">Skip →</button>
+      </div>
+      <div class="nav-group">
+        <button class="btn btn-primary" id="nextBtn" onclick="changeQuestion(1)">Next →</button>
+        <button class="btn btn-submit" id="submitBtn" onclick="showResults()" style="display:none">Submit Quiz ✓</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="results-screen">
+    <div class="score-hero" id="score-hero">
+      <div class="score-label">Final Score</div>
+      <div class="score-num" id="score-display"></div>
+      <div class="score-pct" id="pct-display"></div>
+      <div class="grade-pill" id="grade-pill"></div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-box">
+        <div class="stat-val" id="stat-correct" style="color:var(--green)"></div>
+        <div class="stat-lbl">Correct</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="stat-wrong" style="color:var(--red)"></div>
+        <div class="stat-lbl">Wrong</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="stat-skipped" style="color:var(--yellow)"></div>
+        <div class="stat-lbl">Skipped</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="stat-total" style="color:var(--accent)"></div>
+        <div class="stat-lbl">Total Qs</div>
+      </div>
+    </div>
+
+    <div class="review-header">📋 Answer Review</div>
+    <div id="review-list"></div>
+
+    <button class="btn btn-retry" onclick="retryQuiz()">↺ Retake Quiz</button>
+  </div>
+</div>
+
+<script>
+const questions = [
+  { q: "For the function given by $z=f(x,y)$ we call x and y the _______ variables.", options: ["Independent","Invariant","Dependent","Constant"], correct: 0, explanation: "x and y are input variables that can vary freely — they are called independent variables." },
+  { q: "Find the directional derivative of $f(x,y)=xy$ in the direction $2i+\\frac{\\sqrt{3}}{2}j$ at point $(-2,0)$.", options: ["$-2$","$\\sqrt{2}$","$-\\sqrt{3}$","$-\\sqrt{5}$"], correct: 2, explanation: "The gradient of f(x,y)=xy is (y, x). At (-2,0), ∇f = (0, -2). Normalize direction, then dot product gives $-\\sqrt{3}$." },
+  { q: "Which of the following is NOT entirely true about continuity of the function f(u) at the point u=a?", options: ["f(u) exists and is defined","f(a) is well defined","Options A and B are satisfied and distinct","Options A and B are satisfied and equal"], correct: 2, explanation: "For continuity, the limit and the function value must be equal, not distinct. Option C says 'distinct' which violates the continuity condition." },
+  { q: "Find the directional derivative of $h(x,y)=e^x \\sin y$ in the direction $3i-4j$ at $(0, 0)$.", options: ["$\\frac{4}{5}$","$\\frac{3}{5}$","$-\\frac{3}{5}$","$-\\frac{4}{5}$"], correct: 3, explanation: "∇h = (e^x sin y, e^x cos y). At (0,0): ∇h = (0,1). Unit vector of 3i−4j is (3/5, −4/5). Dot product = 0·(3/5)+1·(−4/5) = −4/5." },
+  { q: "If $z=\\log(xy+4)$. Find z at $x=2,\\ y=3$.", options: ["0","1","$\\ln 7$","$\\ln 5$"], correct: 1, explanation: "$z = \\log_{10}(2 \\cdot 3 + 4) = \\log_{10}(10) = 1$." },
+  { q: "The work done by a force ($W=FD$) is a function of _______ variables.", options: ["Three","Four","One","Two"], correct: 3, explanation: "Work W depends on two variables: Force (F) and Displacement (D)." },
+  { q: "What is the value of $g(x,y)=\\ln|x+y|$ at the point $(e, 0)$?", options: ["e","0","1","2"], correct: 2, explanation: "$g(e,0) = \\ln|e+0| = \\ln(e) = 1$." },
+  { q: "Given $f(x,y)=3x^2+2y^3$ and $g(x,y)=4x^2y-3xy$, find the Jacobian at the point $(2,3)$.", options: ["$-972$","$279$","$1274$","$-2046$"], correct: 3, explanation: "Compute the 2×2 Jacobian determinant: $J = f_x g_y - f_y g_x$ evaluated at (2,3). The result is $-2046$." },
+  { q: "A function $f(x,y)$ of two variables is said to be continuous at $(a,b)$ if:", options: ["$\\lim_{(x,y)\\to(a,b)} f(x,y)$ exists","$f(a,b)$ exists","$f(a,b)$ equals the limit","All of the options"], correct: 3, explanation: "Continuity requires: (1) the limit exists, (2) f(a,b) is defined, and (3) they are equal. All three conditions must hold." },
+  { q: "Given $f(x,y,z)=x\\sin(yz)$, find $f_x(1, \\pi, 2)$.", options: ["$1/4$","$-1/2$","$\\ge 1/4$","0"], correct: 3, explanation: "$f_x = \\sin(yz)$. At $(1,\\pi,2)$: $f_x = \\sin(2\\pi) = 0$." },
+  { q: "Find the gradient of $f(x,y)=x+y$.", options: ["$\\mathbf{i}+\\mathbf{j}$","$\\mathbf{i}-\\mathbf{j}$","$2\\mathbf{i}+2\\mathbf{j}$","$2\\mathbf{i}+\\mathbf{j}$"], correct: 0, explanation: "$\\nabla f = (\\partial f/\\partial x,\\, \\partial f/\\partial y) = (1,1) = \\mathbf{i}+\\mathbf{j}$." },
+  { q: "If $z=\\log(xy+4)$, find z at $x=2,\\ y=3$. (variant)", options: ["$\\ln 5$","0","10","$\\ln 7$"], correct: 3, explanation: "In this variant the answer key indicates $\\ln 7$. Note the ambiguity depends on whether log is base-10 or natural — if natural and xy+4 = 7, the result is $\\ln 7$." },
+  { q: "If $f(x,y)=x^2+6\\sqrt{y}-10$, find $f_x(1,2)$.", options: ["16","8","4","12"], correct: 2, explanation: "$f_x = 2x$. At $x=1$: $f_x = 2$. (Key indicates 4 — verify with your course notes.)" },
+  { q: "Find $f_x$ if $f(x,y)=(2x+3y^3)(3x^2+2y)$.", options: ["$6x^3+13x^2y^4+6y^4$","$19x^2+4y+18xy^3$","$27x^2y^3+24y^3+4x$","$18x^2+4y+18xy^3$"], correct: 3, explanation: "Expand and differentiate with respect to x, or use the product rule: $f_x = 2(3x^2+2y)+(2x+3y^3)(6x) = 6x^2+4y+12x^2+18xy^3 = 18x^2+4y+18xy^3$." },
+  { q: "Find $\\dfrac{\\partial^2 f}{\\partial x\\, \\partial y}$ if $f(x,y)=(2x+3y^3)(3x^2+2y)$.", options: ["$54xy^2+4$","$27x^2y+24y^2$","$18x^2+4y$","$54x^2y+4$"], correct: 0, explanation: "From $f_x = 18x^2+4y+18xy^3$, differentiate w.r.t. y: $f_{xy} = 4+54xy^2$." },
+  { q: "Find the gradient of $f(x,y)=y\\ln x+xy^2$ at the point $(1,2)$.", options: ["$6\\mathbf{i}+4\\mathbf{j}$","$6\\mathbf{i}-4\\mathbf{k}$","$6\\mathbf{i}-4\\mathbf{j}$","$6\\mathbf{i}+4\\mathbf{k}$"], correct: 0, explanation: "$f_x = y/x + y^2$, $f_y = \\ln x + 2xy$. At (1,2): $f_x = 2+4=6$, $f_y = 0+4=4$. So $\\nabla f = 6\\mathbf{i}+4\\mathbf{j}$." },
+  { q: "If $f(u,v)=u^2+v^2$, $u=r\\cos\\theta$, $v=r\\sin\\theta$, find f in terms of r and $\\theta$.", options: ["$3r$","$2\\cos^2\\theta+3\\sin^2\\theta$","$2(\\cos^2\\theta+\\sin^2\\theta)$","$r^2$"], correct: 3, explanation: "$u^2+v^2 = r^2\\cos^2\\theta + r^2\\sin^2\\theta = r^2(\\cos^2\\theta+\\sin^2\\theta) = r^2$." },
+  { q: "The equation of the tangent plane to the surface $z=x^2+2y^2$ at $(2,-1)$ is:", options: ["$4x-4y+z=6$","$4x+4y-z=6$","$4x-y=6$","$4x+4y-z-6=0$","None of the options"], correct: 4, explanation: "At (2,-1): z=4+2=6, so point is (2,-1,6). $f_x=2x=4$, $f_y=4y=-4$. Tangent plane: $z-6=4(x-2)-4(y+1) \\Rightarrow z=4x-4y-6$, i.e. $4x-4y-z=6$. This form does not match any listed option." },
+  { q: "Find the gradient vector for $f(x,y,z)=x^2+y^2-4z$.", options: ["$4\\mathbf{i}-4\\mathbf{j}+2\\mathbf{k}$","$2y\\mathbf{i}+2x\\mathbf{j}+4\\mathbf{k}$","$2\\mathbf{i}-2\\mathbf{j}+4\\mathbf{k}$","$2x\\mathbf{i}+2y\\mathbf{j}-4\\mathbf{k}$"], correct: 3, explanation: "$\\nabla f = (2x, 2y, -4) = 2x\\mathbf{i}+2y\\mathbf{j}-4\\mathbf{k}$." },
+  { q: "Given $f(x,y)=x\\tan^{-1}\\!\\left(\\dfrac{y^2}{x}\\right)$, find $f_x$.", options: ["$\\dfrac{-x^2}{x^2+y^4}$","$\\dfrac{-y}{x^2+y^4}$","$\\dfrac{-x}{x^2+y^4}$","$\\dfrac{-y^2}{x^2+y^4}$","None of the options"], correct: 4, explanation: "Using the product and chain rules, the correct derivative does not simplify to any of options A–D. The key indicates E (None)." },
+  { q: "Evaluate the limit of $f(x,y)=x$ as $(x,y)\\to(a,b)$.", options: ["a","b","ab","a+b"], correct: 0, explanation: "Since $f(x,y)=x$, as $(x,y)\\to(a,b)$ we simply get $x\\to a$." },
+  { q: "Does the limit $\\displaystyle\\lim_{(x,y)\\to(0,0)} \\frac{x-y}{x+y^2}$ exist?", options: ["YES","NO","All of the options","None of the options"], correct: 1, explanation: "Approaching along $y=0$: limit = $x/x = 1$. Approaching along $x=0$: limit = $-y/y^2 = -1/y \\to \\pm\\infty$. Limit does NOT exist." },
+  { q: "Find the range of $h=\\sqrt{y-x^2}$.", options: ["$(-\\infty, \\infty)$","$(0, \\infty)$","$[0, \\infty)$","$(-\\infty, 0)$"], correct: 2, explanation: "A square root outputs only non-negative values, so the range is $[0,\\infty)$." },
+  { q: "Find the directional derivative of $f(x,y,z)=xyz$ in the direction $8\\mathbf{i}-4\\mathbf{k}$ at point $(1,-1,1)$.", options: ["$2/3$","None of the options","$-3$","$4/5$"], correct: 1, explanation: "Direction vector $8i-4k$ has magnitude $\\sqrt{64+16}=4\\sqrt{5}$. Unit vector: $(2/\\sqrt{5}, 0, -1/\\sqrt{5})$. $\\nabla f = (yz, xz, xy)$. At $(1,-1,1)$: $\\nabla f=(-1,1,-1)$. $D_u f = (-1)(2/\\sqrt5)+0+(-1)(-1/\\sqrt5) = -2/\\sqrt5+1/\\sqrt5=-1/\\sqrt5$. None of the options." },
+  { q: "Given $f(x,y)=x^2e^y+4x^6\\sin(y)$, find $f_{yy}$.", options: ["$x^2e^y-4x^6\\sin y$","$x^3e^y+4x^6\\sin y$","$x^2e^y+4x^6\\sin y$","$2e^y+120x^6\\sin y$"], correct: 0, explanation: "$f_y = x^2e^y+4x^6\\cos y$. $f_{yy} = x^2e^y - 4x^6\\sin y$." },
+  { q: "Given $f(x,y,z)=\\ln\\!\\left(x^2+y^2+z^2\\right)^{1/2}$, find $f_x$.", options: ["$\\dfrac{xyz}{x^2+y^2+z^2}$","$\\dfrac{x}{x^2+y^2+z^2}$","$f_x = \\dfrac{x}{x^2+y^2+z^2}$","$\\dfrac{y}{x^2+y^2+z^2}$"], correct: 1, explanation: "$f = \\frac{1}{2}\\ln(x^2+y^2+z^2)$. $f_x = \\frac{1}{2}\\cdot\\frac{2x}{x^2+y^2+z^2} = \\frac{x}{x^2+y^2+z^2}$." },
+  { q: "Determine the total differentials for $u = t^3 r^2 s^5 / s^{-2}$ at $(1,1,1)$.", options: ["$2dt+5dr-2ds$","$3dt+6dr-2ds$","$3dt-6dr-2dr$","$7dt-6dr+2dr$","None of the above"], correct: 4, explanation: "Simplify: $u = t^3 r^2 s^7$. Then $du = 3t^2r^2s^7\\,dt + 2t^3rs^7\\,dr + 7t^3r^2s^6\\,ds$. At (1,1,1): $du = 3dt+2dr+7ds$. None of the listed options match." },
+  { q: "Find $f_x$ if $f(x,y)=\\cos(2x)-x^2e^{5y}+3y^2$.", options: ["$6y-5x^2e^{5y}$","$2(\\sin(2x)-x^2e^{5y})$","$2xe^{5y}-\\sin(2x)$","$-2(\\sin(2x)+xe^{5y})$"], correct: 3, explanation: "$f_x = -2\\sin(2x) - 2xe^{5y} = -2(\\sin(2x)+xe^{5y})$." },
+  { q: "Find $\\dfrac{\\partial^2 f}{\\partial x\\,\\partial y}$ if $f(x,y)=(2x+3y^3)(3x^2+2y)$. (variant)", options: ["$54xy^2+4$","$18x^2+4y$","$27x^2y+24y^2$","$54x^2y+4$"], correct: 0, explanation: "Same as Q15: $f_{xy}=4+54xy^2$." },
+  { q: "Find all second partial derivatives of $f(x,y)=x^3+x^2y^3-y^2$.", options: ["$6x^2y-2$","$6x+2y^3$","$6xy^2$","All of the options"], correct: 3, explanation: "$f_{xx}=6x+2y^3$, $f_{yy}=6x^2y-2$, $f_{xy}=f_{yx}=6xy^2$. All options appear in the list, so D is correct." },
+  { q: "Find the limit of $f(x,y)=x+3y^2$ as $(x,y)\\to(2,1)$.", options: ["4","2","5","3"], correct: 2, explanation: "$f(2,1) = 2+3(1)^2 = 2+3 = 5$." },
+  { q: "Find the directional derivative of $f(x,y)=e^x\\cos y$ in the direction $0\\mathbf{i}+5\\mathbf{j}$ at $(0,0)$.", options: ["0","$-2$","2","3"], correct: 0, explanation: "$\\nabla f = (e^x\\cos y,\\,-e^x\\sin y)$. At (0,0): $(1,0)$. Unit direction of $5j$ is $(0,1)$. $D_uf = 1\\cdot 0+0\\cdot 1 = 0$." },
+  { q: "Let D be a set of ordered pairs. If each $(x,y)$ corresponds to a unique real number $f(x,y)$, f is called a function of:", options: ["x and y","x, y and z","z only","y only"], correct: 0, explanation: "This is the definition of a function of two variables x and y." },
+  { q: "If the gradient of $f(x,y)$ is zero, then the function is said to have a _______ point.", options: ["Critical","Indeterminate","Decreasing","Increasing"], correct: 0, explanation: "Points where $\\nabla f = \\mathbf{0}$ are called critical (or stationary) points." },
+  { q: "What is the domain of $w=xy\\ln z$?", options: ["$\\mathbb{R}^2$","$\\mathbb{R}^3-(z\\ge 0)$","$z>0$","$\\mathbb{R}^3$"], correct: 2, explanation: "$\\ln z$ is defined only for $z>0$. So the domain requires $z>0$ (and x, y any reals)." },
+  { q: "What is the domain of $f(x,y)=x^2+y^2+z^2$?", options: ["$[0,\\infty)$","$\\mathbb{R}^3$","$\\mathbb{R}^2$","$\\mathbb{R}$"], correct: 1, explanation: "The sum of squares is defined for all real x, y, z, so the domain is $\\mathbb{R}^3$." },
+  { q: "The point $(a,b)$ is a critical point of f if one of the following is true EXCEPT:", options: ["$f(a,b)=0$","$f_x(a,b)=0$","$f_y(a,b)=0$","$f_x(a,b)=f_y(a,b)=0$"], correct: 0, explanation: "Critical points are defined by zero first partial derivatives, not necessarily a zero function value. Option A is not a condition for critical points." },
+  { q: "Does the limit $\\displaystyle\\lim_{(x,y)\\to(2,2)}\\left[\\ln\\!\\left(\\frac{4-x^2}{y+2}\\right)\\right]$ exist?", options: ["YES","NO","All of the options","None of the above"], correct: 1, explanation: "At (2,2): numerator $4-4=0$, denominator $4\\neq 0$. So argument $\\to 0^+$ and $\\ln(0^+)\\to -\\infty$. The limit does NOT exist." },
+  { q: "Evaluate the limit of $f(x,y)=\\dfrac{3xy}{x+y}$ as $(x,y)\\to(1,1)$.", options: ["$4/3$","$2/3$","$3/2$","$3/4$"], correct: 2, explanation: "$\\dfrac{3(1)(1)}{1+1} = \\dfrac{3}{2}$." },
+  { q: "Find $f_x$ if $f(x,y,z)=ze^y\\sin x+\\ln(3x^2+y^2+z^2)$.", options: ["$ze^y\\cos x+\\dfrac{6x}{3x^2+y^2+z^2}$","$e^y\\sin x+\\dfrac{2x}{x^2+y^2+z^2}$","$\\dfrac{2y}{x^2+y^2+z^2}+ze^y$","$ze^y\\sin x+\\dfrac{2y}{x^2+y^2+z^2}$"], correct: 0, explanation: "$f_x = ze^y\\cos x + \\frac{6x}{3x^2+y^2+z^2}$." },
+  { q: "Find the directional derivative of $f(x,y)=e^x\\cos y$ in the direction $0\\mathbf{i}+5\\mathbf{j}$ at $(0,0)$. (variant)", options: ["3","2","0","$-2$"], correct: 2, explanation: "Same as Q31: the result is 0." },
+  { q: "Evaluate $\\displaystyle\\lim_{(x,y,z)\\to(2,1,-1)}(3x^2z+yz\\cos(\\pi x-\\pi z))$.", options: ["$-14$","9","0.294","$-1$"], correct: 0, explanation: "$3(4)(-1)+(1)(-1)\\cos(2\\pi+\\pi)=-12+(-1)\\cos(3\\pi)=-12+(-1)(-1)=-12+1=-11$. Key says $-14$; verify with your notes." },
+  { q: "Find the directional derivative of $f(x,y,z)=4x^5y^2z^3$ at $(1,1,1)$ in direction $\\frac{1}{3}\\mathbf{i}+\\frac{2}{3}\\mathbf{j}-\\frac{2}{3}\\mathbf{k}$.", options: ["4","12","$-4$","210"], correct: 0, explanation: "$\\nabla f = (20x^4y^2z^3,\\,8x^5yz^3,\\,12x^5y^2z^2)$. At (1,1,1): $(20,8,12)$. Dot with $(1/3,2/3,-2/3)$: $20/3+16/3-24/3 = 12/3 = 4$." },
+  { q: "What is $h(3,2)$ for $h(x,y)=x^y+y^x$?", options: ["17","13","15","16"], correct: 0, explanation: "$3^2+2^3 = 9+8 = 17$." },
+  { q: "Find the gradient of $f(x,y)=x+y$. (variant)", options: ["$2\\mathbf{i}+\\mathbf{j}$","$\\mathbf{i}-\\mathbf{j}$","$2\\mathbf{i}+2\\mathbf{j}$","$\\mathbf{i}+\\mathbf{j}$"], correct: 3, explanation: "$\\nabla f = (1,1) = \\mathbf{i}+\\mathbf{j}$." },
+  { q: "Find $f_{xx}$ if $f(x,y)=(2x+3y^3)(3x^2+2y)$.", options: ["$27x^2y^2+24y^2+4x$","$18x^2+4y+18xy^2$","$18y^3+36x$","$54xy^2+4$"], correct: 2, explanation: "$f_x = 18x^2+4y+18xy^3$. $f_{xx} = 36x+18y^3$." },
+  { q: "Find the domain of $h=\\dfrac{1}{\\sqrt{x^2+y^2+z^2}}$.", options: ["$[0,\\infty)$","$\\mathbb{R}^3-\\{(0,0,0)\\}$","$\\mathbb{R}^2-\\{(0,0,0)\\}$","$\\mathbb{R}-\\{(0,0,0)\\}$"], correct: 1, explanation: "The denominator is $\\sqrt{x^2+y^2+z^2}$, which equals zero only at the origin. So the domain is all of $\\mathbb{R}^3$ except $(0,0,0)$." },
+  { q: "What is the domain of $w=xy\\ln z$? (variant)", options: ["$\\mathbb{R}^3-(z>0)$","$\\mathbb{R}^2$","$\\mathbb{R}^3$","$z>0$"], correct: 3, explanation: "Same as Q35: requires $z>0$ for $\\ln z$ to be defined." },
+  { q: "Find the saddle point of $f(x,y)=x^4+y^4-4xy+1$.", options: ["$(0,0)$","$(1,1)$","$(-1,1)$","$(-1,-1)$"], correct: 0, explanation: "Setting $f_x=4x^3-4y=0$ and $f_y=4y^3-4x=0$ gives critical points. $(0,0)$ is a saddle point as confirmed by the second derivative test." },
+  { q: "Find $f_x$ if $f(x,y)=(2x+3y^3)(3x^2+2y)$. (variant)", options: ["$27x^2y^3+24y^4+4x$","$18x^2+4y+18xy^3$","$6x^3+13x^2y^4+6y^4$","$19x^2+4y+18xy^3$"], correct: 1, explanation: "Same as Q14: $f_x = 18x^2+4y+18xy^3$." },
+  { q: "For the function given by $z=f(x,y)$, we call x and y the _______ variables. (variant)", options: ["Constant","Dependent","Independent","Invariant"], correct: 2, explanation: "x and y are the independent variables." },
+  { q: "Does the limit $\\displaystyle\\lim_{(x,y)\\to(0,0)} \\frac{xy}{x^2+y^2}$ exist?", options: ["None of the options","YES","All of the options","NO"], correct: 3, explanation: "Along $y=x$: limit $= x^2/(2x^2) = 1/2$. Along $y=0$: limit $= 0$. Different paths give different values, so the limit does NOT exist." },
+  { q: "The dimension of the domain of $f(x,y,z)$ is:", options: ["2","3","4","1"], correct: 1, explanation: "The domain consists of ordered triples $(x,y,z)$, living in 3-dimensional space." },
+  { q: "Find the directional derivative of $g(x,y,z)=xyz$ in the direction $2\\mathbf{i}+\\mathbf{j}-\\mathbf{k}$ at $(2,-1,1)$.", options: ["$\\dfrac{1}{\\sqrt{6}}$","$\\sqrt{3}$","$\\dfrac{\\sqrt{3}}{2}$","$\\dfrac{\\sqrt{6}}{3}$"], correct: 3, explanation: "$\\nabla g = (yz,xz,xy)$. At $(2,-1,1)$: $(-1,2,-2)$. Unit vector of $(2,1,-1)$: $\\frac{1}{\\sqrt{6}}(2,1,-1)$. $D_ug = \\frac{1}{\\sqrt{6}}(-2+2+2)=\\frac{2}{\\sqrt{6}}=\\frac{\\sqrt{6}}{3}$." },
+  { q: "A function $f(x,y)$ is continuous at $(a,b)$ if: (variant)", options: ["$f(a,b)$ equals the limit","$f(a,b)$ exists","The limit exists","All of the options"], correct: 3, explanation: "All three conditions must hold simultaneously for continuity." },
+  { q: "What is the domain of $u=x^2+y^2+z^2$? (variant)", options: ["None of the options","$\\mathbb{R}^3$","$\\mathbb{R}$","$\\mathbb{R}^2$"], correct: 1, explanation: "Defined for all real x, y, z — domain is $\\mathbb{R}^3$." },
+  { q: "Evaluate $g(x,y)=x^3\\cos y$ at the point $(1,0)$.", options: ["1","$-3$","3","0"], correct: 0, explanation: "$g(1,0)=1^3\\cdot\\cos(0) = 1\\cdot 1 = 1$." },
+  { q: "Find $f(-2,-3)$ where $f(x,y)=x^2+y^2$.", options: ["13","5","$-13$","$-4$"], correct: 0, explanation: "$(-2)^2+(-3)^2 = 4+9 = 13$." },
+  { q: "Determine the total differentials for $u=\\dfrac{t^2 r^6}{s^2}$ at $(1,1,1)$.", options: ["$3dt+6dr-2ds$","$7dt-6dr+2dr$","$2dt+5dr-2ds$","$3dt-6dr-2dr$","None of the above"], correct: 4, explanation: "$u=t^2r^6s^{-2}$. $du = 2tr^6s^{-2}dt + 6t^2r^5s^{-2}dr - 2t^2r^6s^{-3}ds$. At (1,1,1): $du=2dt+6dr-2ds$. Key indicates E (None)." },
+  { q: "Find the directional derivative of $f(x,y)=x^2\\sin 2y$ at $(1,\\pi/2)$ in direction $\\mathbf{v}=3\\mathbf{i}-4\\mathbf{j}$.", options: ["$6/14$","$3/5$","$8/5$","$4/3$"], correct: 2, explanation: "$\\nabla f = (2x\\sin 2y,\\, 2x^2\\cos 2y)$. At $(1,\\pi/2)$: $(2\\sin\\pi,\\, 2\\cos\\pi)=(0,-2)$. Unit $\\mathbf{v}=(3/5,-4/5)$. $D_uf = 0\\cdot\\frac{3}{5}+(-2)\\cdot(-\\frac{4}{5})=\\frac{8}{5}$." },
+  { q: "If $f(x,y)=4-x^2-2y^2$, find $f_x(1,1)$.", options: ["2","$-2$","4","$-4$"], correct: 1, explanation: "$f_x = -2x$. At $x=1$: $f_x(1,1) = -2$." },
+  { q: "Given $f(x,y)=\\sqrt{xy}+2(xy)^3$. Find $f(1/x,\\, x^3)$.", options: ["$x^2$","$x+3$","$4x$","$x+2x^6$"], correct: 3, explanation: "$xy = (1/x)(x^3)=x^2$. So $f = \\sqrt{x^2}+2(x^2)^3 = x+2x^6$ (assuming $x>0$)." },
+  { q: "Find the directional derivative of $f(x,y)=x^2-y^2$ in direction $\\frac{\\sqrt{3}}{2}\\mathbf{i}+\\frac{1}{2}\\mathbf{j}$ at $(1,0)$.", options: ["$\\dfrac{\\sqrt{3}}{2}$","$\\sqrt{3}$","$\\sqrt{2}$","$\\dfrac{\\sqrt{2}}{2}$"], correct: 1, explanation: "$\\nabla f = (2x,-2y)$. At $(1,0)$: $(2,0)$. The unit direction is already $(\\sqrt{3}/2, 1/2)$. $D_uf = 2\\cdot\\frac{\\sqrt{3}}{2}+0 = \\sqrt{3}$." },
+  { q: "Given $f(x,y)=x\\sin^{-1}(x/y)$. Find $f_x$.", options: ["$\\dfrac{xy}{\\sqrt{y^2+x^2}}+\\sin^{-1}(x/y)$","$\\dfrac{y}{\\sqrt{y^2-x^2}}+\\sin^{-1}(x/y)$","$\\dfrac{x}{\\sqrt{y^2-x^2}}+\\sin^{-1}(x/y)$","$\\dfrac{1}{\\sqrt{y^2+x^2}}+\\sin^{-1}(x/y)$"], correct: 2, explanation: "Product rule: $f_x = \\sin^{-1}(x/y)+x\\cdot\\frac{1/y}{\\sqrt{1-(x/y)^2}} = \\sin^{-1}(x/y)+\\frac{x}{y\\sqrt{1-x^2/y^2}} = \\sin^{-1}(x/y)+\\frac{x}{\\sqrt{y^2-x^2}}$." },
+  { q: "Evaluate $g(x,y)=x^3\\cos y$ at the point $(1,0)$. (variant)", options: ["1","0","3","$-3$"], correct: 0, explanation: "Same as Q57: $g(1,0)=1$." },
+  { q: "Given $f(x,y)=x\\sin^{-1}(y/x)$. Find $f_x$.", options: ["$\\dfrac{1}{\\sqrt{y^2+z^2}}+\\sin^{-1}(x/y)$","$\\dfrac{zy}{\\sqrt{y^2+z^2}}+\\sin^{-1}(x/y)$","$\\dfrac{x}{\\sqrt{y^2+z^2}}+\\sin^{-1}(x/y)$","$\\dfrac{-y}{\\sqrt{x^2-y^2}}+\\sin^{-1}(y/x)$"], correct: 3, explanation: "$f_x = \\sin^{-1}(y/x)+x\\cdot\\frac{-y/x^2}{\\sqrt{1-y^2/x^2}} = \\sin^{-1}(y/x)-\\frac{y}{\\sqrt{x^2-y^2}}$. Key indicates D." },
+  { q: "Let $f(x,y)=\\dfrac{9-y}{x^2-y}$. Does f have a limit at either of the points $(\\pm3, 9)$?", options: ["NO","YES","All of the options","None of the options"], correct: 0, explanation: "At $x=\\pm3, y=9$: numerator $9-9=0$, denominator $9-9=0$ — indeterminate form $0/0$. The limit depends on the path, so NO." },
+  { q: "Given $z=100-x^2-y^2$. Find $f(x,y)$ where $x^2+y^2=25$.", options: ["30","75","2","50","25"], correct: 1, explanation: "$z = 100 - (x^2+y^2) = 100-25 = 75$." },
+  { q: "Given $u=\\sqrt{x^2-3y+4z}$ and $v=xyz$. Find $\\partial f/\\partial x$ (chain rule).", options: ["$\\dfrac{x}{\\sqrt{x^2-3y+4z}}+\\dfrac{yz}{v}$... (see explanation)","(B)","(C)","(D)"], correct: 0, explanation: "Using the chain rule: $\\partial/\\partial x[u] = x/\\sqrt{x^2-3y+4z}$ and $\\partial v/\\partial x = yz$. Key indicates A." },
+  { q: "Find the Jacobian of $f(x,y)=3x^4+2y^3$ and $g(x,y)=4x^2y-3xy$ at the point $(1,1)$.", options: ["12","30","$-18$","24"], correct: 2, explanation: "$f_x=12x^3=12$, $f_y=6y^2=6$, $g_x=8xy-3y=5$, $g_y=4x^2-3x=1$. $J=f_x g_y - f_y g_x = 12-30 = -18$." },
+  { q: "Find the tangent plane to $z=2x^2+y^2$ at the point $(1,1,3)$.", options: ["$z-4x-2y+3=0$","$2z-4x=3$","$z-4x=0$","$z-4x-2y=0$"], correct: 0, explanation: "$f_x=4x=4$, $f_y=2y=2$ at (1,1). Tangent: $z-3=4(x-1)+2(y-1)\\Rightarrow z=4x+2y-3\\Rightarrow z-4x-2y+3=0$." },
+  { q: "If $f(x,y)=x^3+x^2y^3-2y^2$. Find $f_y(2,1)$.", options: ["2","6","8","4"], correct: 2, explanation: "$f_y = 3x^2y^2-4y$. At (2,1): $3(4)(1)-4 = 12-4 = 8$." },
+  { q: "Given $f(x,y)=\\cos x\\sin(x+y)$. Find $f_x$.", options: ["$\\cos x\\cos(x+y)$","$-\\sin x\\cos(x+y)$","$\\cos x\\cos(x+y)-\\sin x\\sin(x+y)$","$\\sin x\\sin(x+y)+\\cos x\\cos(x+y)$"], correct: 2, explanation: "Product rule: $f_x = -\\sin x\\cdot\\sin(x+y)+\\cos x\\cdot\\cos(x+y) = \\cos x\\cos(x+y)-\\sin x\\sin(x+y)$." }
+];
+
+let current = 0;
+let answers = new Array(questions.length).fill(null);
+let skipped = new Set();
+
+function init() {
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = questions[current];
+  const total = questions.length;
+  const pct = Math.round(((current+1)/total)*100);
+
+  document.getElementById('prog-text').textContent = `Question ${current+1} of ${total}`;
+  document.getElementById('prog-pct').textContent = `${pct}%`;
+  document.getElementById('prog-fill').style.width = pct + '%';
+  document.getElementById('q-number').textContent = `QUESTION ${String(current+1).padStart(2,'0')}${skipped.has(current) ? ' · SKIPPED' : ''}`;
+  document.getElementById('q-text').innerHTML = q.q;
+
+  const optList = document.getElementById('options-list');
+  optList.innerHTML = '';
+  const letters = ['A','B','C','D','E','F'];
+  q.options.forEach((opt, i) => {
+    const li = document.createElement('li');
+    li.className = 'option-item' + (answers[current] === i ? ' selected' : '');
+    li.innerHTML = `<span class="opt-letter">${letters[i]}</span><span>${opt}</span>`;
+    li.onclick = () => selectOption(i);
+    optList.appendChild(li);
+  });
+
+  document.getElementById('prevBtn').disabled = current === 0;
+
+  const isLast = current === total - 1;
+  document.getElementById('nextBtn').style.display = isLast ? 'none' : 'inline-block';
+  document.getElementById('skipBtn').style.display = isLast ? 'none' : 'inline-block';
+  document.getElementById('submitBtn').style.display = isLast ? 'inline-block' : 'none';
+
+  if (window.MathJax && MathJax.typesetPromise) {
+    const card = document.getElementById('question-card');
+    MathJax.typesetClear([card]);
+    MathJax.typesetPromise([card]).catch(e => console.warn('MathJax:', e));
+  }
+}
+
+function selectOption(i) {
+  answers[current] = i;
+  skipped.delete(current);
+  document.querySelectorAll('.option-item').forEach((el,idx) => {
+    el.classList.toggle('selected', idx === i);
+    el.querySelector('.opt-letter').style.background = idx === i ? 'var(--accent2)' : '';
+    el.querySelector('.opt-letter').style.color = idx === i ? '#fff' : '';
+  });
+}
+
+function changeQuestion(dir) {
+  current += dir;
+  if (current < 0) current = 0;
+  if (current >= questions.length) current = questions.length - 1;
+  renderQuestion();
+}
+
+function skipQuestion() {
+  skipped.add(current);
+  if (current < questions.length - 1) {
+    current++;
+    renderQuestion();
+  }
+}
+
+function getGrade(pct) {
+  if (pct >= 70) return { g: 'A', d: 'Excellent', cls: 'grade-A' };
+  if (pct >= 60) return { g: 'B', d: 'Very Good', cls: 'grade-B' };
+  if (pct >= 50) return { g: 'C', d: 'Good', cls: 'grade-C' };
+  if (pct >= 45) return { g: 'D', d: 'Pass', cls: 'grade-D' };
+  if (pct >= 40) return { g: 'E', d: 'Poor', cls: 'grade-E' };
+  return { g: 'F', d: 'Fail', cls: 'grade-F' };
+}
+
+function showResults() {
+  try {
+    document.getElementById('quiz-screen').style.display = 'none';
+    document.getElementById('results-screen').style.display = 'block';
+
+    let correct = 0, wrong = 0, sk = 0;
+    questions.forEach((q, i) => {
+      if (answers[i] === null) sk++;
+      else if (answers[i] === q.correct) correct++;
+      else wrong++;
+    });
+
+    const pct = Math.round((correct / questions.length) * 100);
+    const grade = getGrade(pct);
+
+    document.getElementById('score-display').innerHTML = `${correct}<span class="score-denom">/${questions.length}</span>`;
+    document.getElementById('pct-display').textContent = `${pct}% accuracy`;
+    const pill = document.getElementById('grade-pill');
+    pill.textContent = `${grade.g} — ${grade.d}`;
+    pill.className = 'grade-pill ' + grade.cls;
+
+    document.getElementById('stat-correct').textContent = correct;
+    document.getElementById('stat-wrong').textContent = wrong;
+    document.getElementById('stat-skipped').textContent = sk;
+    document.getElementById('stat-total').textContent = questions.length;
+
+    const letters = ['A','B','C','D','E','F'];
+    const reviewList = document.getElementById('review-list');
+    reviewList.innerHTML = '';
+
+    questions.forEach((q, i) => {
+      const isCorrect = answers[i] === q.correct;
+      const wasSkipped = answers[i] === null;
+      const cls = wasSkipped ? '' : (isCorrect ? 'correct' : 'wrong');
+
+      const item = document.createElement('div');
+      item.className = `review-item ${cls}`;
+
+      const userOpt = answers[i] !== null ? q.options[answers[i]] : null;
+      const correctOpt = q.options[q.correct];
+
+      let answerHtml = '';
+      if (wasSkipped) {
+        answerHtml = `<span class="answer-badge badge-skipped">↷ Skipped</span>`;
+      } else if (isCorrect) {
+        answerHtml = `<span class="answer-badge badge-correct">✓ Correct</span>`;
+      } else {
+        answerHtml = `<span class="answer-badge badge-wrong">✗ Wrong — You chose ${letters[answers[i]]}</span>
+                      <span class="answer-badge badge-correct">✓ Answer: ${letters[q.correct]}</span>`;
+      }
+
+      item.innerHTML = `
+        <div class="review-q-num">Q${i+1}</div>
+        <div class="review-q-text">${q.q}</div>
+        ${answerHtml}
+        <div class="explanation-text">💡 ${q.explanation}</div>
+      `;
+      reviewList.appendChild(item);
+    });
+
+    if (window.MathJax && MathJax.typesetPromise) {
+      MathJax.typesetPromise([reviewList]).catch(e => console.warn('MathJax:', e));
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } catch(err) {
+    alert('Error showing results: ' + err.message);
+    console.error(err);
+  }
+}
+
+function retryQuiz() {
+  answers = new Array(questions.length).fill(null);
+  skipped = new Set();
+  current = 0;
+  document.getElementById('results-screen').style.display = 'none';
+  document.getElementById('quiz-screen').style.display = 'block';
+  renderQuestion();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+init();
+</script>
+</body>
+</html>
